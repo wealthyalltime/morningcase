@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MorningCase — หนังสือมือสอง เล่มเดิม เรื่องใหม่</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Noto+Serif+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #ede6d3;
+    --paper-dark: #e1d7bd;
+    --ink: #241f1c;
+    --library-green: #2b3a2e;
+    --stamp-red: #a8432f;
+    --gold: #b8944d;
+    --teal: #5c7a72;
+    --card: #f6f1e4;
+    --shadow: rgba(36,31,28,0.18);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: var(--paper);
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(184,148,77,0.08), transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(92,122,114,0.07), transparent 45%);
+    color: var(--ink);
+    font-family: 'Noto Serif Thai', 'Fraunces', serif;
+    line-height: 1.6;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 28px;}
+
+  /* Header */
+  header{
+    position:sticky; top:0; z-index:50;
+    background: var(--paper);
+    border-bottom: 2px solid var(--ink);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 28px;
+    max-width:1100px; margin:0 auto;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:1.5rem;
+    letter-spacing:0.02em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo-mark{
+    width:34px; height:34px; border:2px solid var(--ink); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono', monospace; font-weight:700; font-size:0.85rem;
+    transform:rotate(-8deg);
+    background:var(--card);
+  }
+  nav ul{list-style:none; display:flex; gap:34px; font-family:'JetBrains Mono', monospace; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.08em;}
+  nav ul a{border-bottom:1px solid transparent; padding-bottom:2px; transition:border-color .2s;}
+  nav ul a:hover{border-color:var(--stamp-red); color:var(--stamp-red);}
+  .nav-toggle{display:none; background:none; border:2px solid var(--ink); border-radius:6px; width:40px; height:36px; font-size:1.2rem; cursor:pointer;}
+
+  /* Hero */
+  .hero{
+    padding:88px 0 70px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns: 1.15fr 0.85fr; gap:60px; align-items:center;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace; font-size:0.78rem; letter-spacing:0.12em;
+    color:var(--teal); text-transform:uppercase; margin-bottom:18px; display:inline-block;
+    border-bottom:1px dashed var(--teal); padding-bottom:6px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:clamp(2.4rem, 5vw, 3.6rem);
+    line-height:1.1;
+    letter-spacing:-0.01em;
+    margin-bottom:22px;
+  }
+  h1 em{
+    font-style:italic; color:var(--stamp-red);
+  }
+  .hero p.lede{
+    font-size:1.08rem; max-width:46ch; color:#3a332e; margin-bottom:32px;
+  }
+  .cta-row{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    display:inline-block; font-family:'JetBrains Mono', monospace; font-size:0.85rem;
+    letter-spacing:0.04em; text-transform:uppercase; padding:14px 26px;
+    border:2px solid var(--ink); border-radius:2px; cursor:pointer; transition:all .18s;
+  }
+  .btn-primary{background:var(--ink); color:var(--paper);}
+  .btn-primary:hover{background:var(--stamp-red); border-color:var(--stamp-red);}
+  .btn-ghost:hover{background:var(--ink); color:var(--paper);}
+
+  /* Due-date card signature element */
+  .due-card{
+    background:var(--card);
+    border:2px solid var(--ink);
+    padding:26px 24px 22px;
+    box-shadow: 8px 8px 0 var(--shadow);
+    transform:rotate(2.5deg);
+    position:relative;
+    max-width:340px;
+    margin-left:auto;
+  }
+  .due-card::before{
+    content:"";
+    position:absolute; top:14px; right:14px; width:64px; height:64px;
+    border:3px solid var(--stamp-red); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    transform:rotate(-18deg);
+    opacity:0.85;
+  }
+  .due-card .stamp-text{
+    position:absolute; top:32px; right:19px; width:56px; text-align:center;
+    font-family:'JetBrains Mono', monospace; font-weight:700; font-size:0.62rem;
+    color:var(--stamp-red); transform:rotate(-18deg); letter-spacing:0.03em; line-height:1.2;
+  }
+  .due-card h3{font-family:'Fraunces', serif; font-size:1.15rem; margin-bottom:4px; padding-right:70px;}
+  .due-card .author{font-size:0.85rem; color:var(--teal); margin-bottom:16px;}
+  .due-card table{width:100%; border-collapse:collapse; font-family:'JetBrains Mono', monospace; font-size:0.72rem;}
+  .due-card th{text-align:left; border-bottom:1px solid var(--ink); padding:5px 4px; font-weight:700;}
+  .due-card td{border-bottom:1px dotted #b3a889; padding:5px 4px; color:#5a5248;}
+  .due-card .price-tag{
+    margin-top:16px; display:flex; justify-content:space-between; align-items:center;
+    border-top:2px solid var(--ink); padding-top:12px;
+  }
+  .due-card .price{font-family:'JetBrains Mono', monospace; font-weight:700; font-size:1.3rem; color:var(--stamp-red);}
+
+  /* Section shell */
+  section{padding:70px 0;}
+  .section-head{margin-bottom:44px; display:flex; align-items:baseline; justify-content:space-between; gap:20px; flex-wrap:wrap; border-bottom:2px solid var(--ink); padding-bottom:18px;}
+  .section-head h2{font-family:'Fraunces', serif; font-size:clamp(1.6rem,3vw,2.2rem); font-weight:700;}
+  .section-head .idx{font-family:'JetBrains Mono', monospace; font-size:0.8rem; color:var(--teal);}
+
+  /* Shelf grid */
+  .shelf{display:grid; grid-template-columns:repeat(4, 1fr); gap:26px;}
+  .book{
+    background:var(--card); border:2px solid var(--ink); padding:0; position:relative;
+    display:flex; flex-direction:column; transition:transform .25s ease, box-shadow .25s ease;
+    box-shadow:5px 5px 0 var(--shadow);
+  }
+  .book:hover{transform:translateY(-6px) rotate(-1deg); box-shadow:9px 10px 0 var(--shadow);}
+  .book-cover{
+    height:180px; display:flex; align-items:center; justify-content:center; text-align:center;
+    padding:18px; font-family:'Fraunces', serif; font-weight:600; font-size:1.05rem; line-height:1.3;
+    border-bottom:2px solid var(--ink); color:var(--paper);
+  }
+  .book-body{padding:16px 16px 18px; display:flex; flex-direction:column; gap:8px; flex:1;}
+  .book-author{font-size:0.82rem; color:var(--teal);}
+  .book-note{font-size:0.78rem; color:#6b6156; font-style:italic;}
+  .book-foot{margin-top:auto; display:flex; align-items:center; justify-content:space-between; padding-top:10px; border-top:1px dotted #b3a889;}
+  .cond{font-family:'JetBrains Mono', monospace; font-size:0.66rem; text-transform:uppercase; background:var(--teal); color:var(--paper); padding:3px 8px; border-radius:2px; letter-spacing:0.04em;}
+  .price-sm{font-family:'JetBrains Mono', monospace; font-weight:700; color:var(--stamp-red);}
+
+  /* categories - catalog drawers */
+  .drawers{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .drawer{
+    border:2px solid var(--ink); background:var(--paper-dark); padding:20px 18px;
+    position:relative; transition:background .2s;
+  }
+  .drawer:hover{background:var(--gold); color:var(--ink);}
+  .drawer .tag-index{font-family:'JetBrains Mono', monospace; font-size:0.7rem; color:var(--stamp-red); margin-bottom:8px; display:block;}
+  .drawer h4{font-family:'Fraunces', serif; font-size:1.05rem; margin-bottom:6px;}
+  .drawer p{font-size:0.8rem; color:#5a5248;}
+  .drawer:hover p{color:var(--ink);}
+
+  /* about */
+  .about{display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px; align-items:center;}
+  .about-mark{
+    aspect-ratio:1/1.15; background:var(--library-green); border:2px solid var(--ink);
+    display:flex; align-items:center; justify-content:center; padding:30px; color:var(--paper);
+    box-shadow:8px 8px 0 var(--shadow);
+  }
+  .about-mark span{font-family:'Fraunces', serif; font-style:italic; font-size:1.3rem; text-align:center; line-height:1.5;}
+  .about h2{font-family:'Fraunces', serif; font-weight:700; font-size:clamp(1.6rem,3vw,2.1rem); margin-bottom:18px;}
+  .about p{margin-bottom:16px; max-width:56ch; color:#3a332e;}
+
+  footer{border-top:2px solid var(--ink); padding:44px 0 30px; margin-top:20px;}
+  .foot-grid{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px;}
+  .foot-note{font-family:'JetBrains Mono', monospace; font-size:0.72rem; color:#6b6156;}
+
+  @media (max-width: 880px){
+    .hero-grid{grid-template-columns:1fr;}
+    .due-card{margin:0 auto;}
+    .shelf{grid-template-columns:repeat(2,1fr);}
+    .drawers{grid-template-columns:repeat(2,1fr);}
+    .about{grid-template-columns:1fr;}
+    nav ul{display:none;}
+    .nav-toggle{display:block;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .book, .book:hover{transition:none; transform:none;}
+  }
+  :focus-visible{outline:3px solid var(--stamp-red); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo"><span class="logo-mark">2</span> ชั้นที่สอง</div>
+    <nav aria-label="เมนูหลัก">
+      <ul>
+        <li><a href="#shelf">หนังสือ</a></li>
+        <li><a href="#categories">หมวดหมู่</a></li>
+        <li><a href="#about">เกี่ยวกับร้าน</a></li>
+        <li><a href="#contact">ติดต่อ</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="เปิดเมนู">≡</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">ร้านหนังสือมือสอง · เปิดทุกวัน</span>
+      <h1>หนังสือ<em>มือสอง</em><br>เล่มเดิม เรื่องใหม่</h1>
+      <p class="lede">ทุกเล่มผ่านมือใครมาก่อนแล้วเสมอ — รอยพับมุม รอยขีดดินสอ กลิ่นกระดาษเก่า คือร่องรอยของการอ่านครั้งก่อน ๆ ที่เรายังรักษาไว้ให้คุณได้เจอ</p>
+      <div class="cta-row">
+        <a href="#shelf" class="btn btn-primary">เลือกดูหนังสือ</a>
+        <a href="#about" class="btn btn-ghost">รู้จักร้านเรา</a>
+      </div>
+    </div>
+    <div class="due-card">
+      <div class="stamp-text">แนะนำ<br>โดย<br>ร้าน</div>
+      <h3>สิทธิ์ที่จะเหงา</h3>
+      <p class="author">โดย นักเขียนไทยร่วมสมัย</p>
+      <table>
+        <tr><th>สภาพ</th><td>ดีมาก</td></tr>
+        <tr><th>พิมพ์ครั้งที่</th><td>2</td></tr>
+        <tr><th>เจ้าของเดิม</th><td>1 คน</td></tr>
+      </table>
+      <div class="price-tag">
+        <span class="foot-note" style="font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:#6b6156;">ราคาปก 280.-</span>
+        <span class="price">120.-</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shelf">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>จากชั้นวางของเรา</h2>
+      <span class="idx">04 เล่มล่าสุด</span>
+    </div>
+    <div class="shelf">
+      <div class="book">
+        <div class="book-cover" style="background:var(--library-green);">เมื่อโลกเปลี่ยน<br>ไป</div>
+        <div class="book-body">
+          <div class="book-author">— นักเขียนแนวสารคดี</div>
+          <div class="book-note">มีขีดเส้นใต้บางหน้า สภาพโดยรวมดี</div>
+          <div class="book-foot"><span class="cond">สภาพดี</span><span class="price-sm">95.-</span></div>
+        </div>
+      </div>
+      <div class="book">
+        <div class="book-cover" style="background:var(--stamp-red);">ทะเลใน<br>ห้องเก็บของ</div>
+        <div class="book-body">
+          <div class="book-author">— รวมเรื่องสั้น</div>
+          <div class="book-note">ปกอ่อนยับเล็กน้อยที่มุม</div>
+          <div class="book-foot"><span class="cond">สภาพพอใช้</span><span class="price-sm">60.-</span></div>
+        </div>
+      </div>
+      <div class="book">
+        <div class="book-cover" style="background:var(--gold); color:var(--ink);">คู่มือ<br>ปลูกผักริมทาง</div>
+        <div class="book-body">
+          <div class="book-author">— หนังสือคู่มือ</div>
+          <div class="book-note">แทบไม่มีรอยการใช้งาน</div>
+          <div class="book-foot"><span class="cond">เหมือนใหม่</span><span class="price-sm">150.-</span></div>
+        </div>
+      </div>
+      <div class="book">
+        <div class="book-cover" style="background:var(--teal);">บทกวี<br>สำหรับคนเหนื่อยล้า</div>
+        <div class="book-body">
+          <div class="book-author">— รวมบทกวี</div>
+          <div class="book-note">มีลายเซ็นเจ้าของเดิมหน้าแรก</div>
+          <div class="book-foot"><span class="cond">สภาพดี</span><span class="price-sm">80.-</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="categories">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>ค้นตามหมวดหมู่</h2>
+      <span class="idx">ลิ้นชักบัตรรายการ</span>
+    </div>
+    <div class="drawers">
+      <a class="drawer" href="#">
+        <span class="tag-index">A–F</span>
+        <h4>วรรณกรรม &amp; นิยาย</h4>
+        <p>เรื่องแต่ง เรื่องสั้น นิยายแปล</p>
+      </a>
+      <a class="drawer" href="#">
+        <span class="tag-index">G–M</span>
+        <h4>สารคดี &amp; ความรู้</h4>
+        <p>ประวัติศาสตร์ วิทยาศาสตร์ ชีวประวัติ</p>
+      </a>
+      <a class="drawer" href="#">
+        <span class="tag-index">N–S</span>
+        <h4>ตำราเรียน</h4>
+        <p>แบบเรียน คู่มือสอบ หนังสืออ้างอิง</p>
+      </a>
+      <a class="drawer" href="#">
+        <span class="tag-index">T–Z</span>
+        <h4>การ์ตูน &amp; ภาพประกอบ</h4>
+        <p>มังงะ นิยายภาพ หนังสือเด็ก</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="about-mark"><span>“หนังสือทุกเล่ม<br>มีชีวิตมากกว่าหนึ่งครั้งเสมอ”</span></div>
+    <div>
+      <h2>ร้านเล็ก ๆ ที่เชื่อในการอ่านซ้ำ</h2>
+      <p>ชั้นที่สอง เริ่มจากมุมหนึ่งในบ้านที่เต็มไปด้วยหนังสือที่อ่านจบแล้ว เราเชื่อว่าหนังสือที่ดีไม่ควรถูกทิ้งไว้บนชั้น จึงคัดเลือก ตรวจสภาพ และส่งต่อหนังสือมือสองในราคาที่เข้าถึงได้ ให้ทุกเล่มได้เจอผู้อ่านคนใหม่</p>
+      <p>ทุกเล่มที่วางขายผ่านการตรวจสภาพจริงและระบุตำหนิอย่างตรงไปตรงมา เพื่อให้คุณตัดสินใจได้อย่างสบายใจ</p>
+      <a href="#contact" class="btn btn-primary">ติดต่อสั่งซื้อ</a>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="logo" style="margin-bottom:10px;"><span class="logo-mark">2</span> ชั้นที่สอง</div>
+      <p class="foot-note">เปิดทุกวัน 10:00–19:00 · Line: @chanthisong · IG: @chanthisong.books</p>
+    </div>
+    <p class="foot-note">© 2026 ชั้นที่สอง — ร้านหนังสือมือสอง</p>
+  </div>
+</footer>
+
+</body>
+</html>
