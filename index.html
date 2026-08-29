@@ -1,184 +1,413 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ร้านหนังสือมือสองของฉัน</title>
-    <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f9; margin: 0; padding: 0; }
-        header { background-color: #2c3e50; color: white; padding: 20px; text-align: center; }
-        .container { max-width: 1000px; margin: 20px auto; padding: 0 20px; }
-        .search-bar { width: 100%; padding: 12px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px; margin-bottom: 20px; box-sizing: border-box; }
-        .book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
-        .book-card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; transition: transform 0.2s; }
-        .book-card:hover { transform: translateY(-5px); }
-        .book-cover { width: 150px; height: 200px; object-fit: cover; border-radius: 4px; margin-bottom: 15px; background-color: #eee; }
-        .book-title { font-size: 18px; font-weight: bold; margin: 0 0 10px 0; color: #333; }
-        .book-detail { font-size: 14px; color: #666; margin: 5px 0; }
-        .book-price { font-size: 20px; font-weight: bold; color: #e74c3c; margin: 10px 0; }
-        .btn-line { display: inline-block; background-color: #00B900; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; width: 80%; }
-        .btn-line:hover { background-color: #009900; }
-        .sold-out { background-color: #ccc; cursor: not-allowed; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MorningCase.com | เริ่มทุกเช้าให้มีความหมาย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky-deep:   #3E6DA8;
+    --sky-mid:    #7FB3E0;
+    --dawn-pink:  #F6B8CC;
+    --dawn-coral: #FF8FA0;
+    --cream:      #FFF8F3;
+    --ink:        #2A2B3D;
+    --ink-soft:   #5B5C74;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Prompt', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{font-family:'Fraunces', serif;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:6rem 1.5rem 4rem;
+    overflow:hidden;
+    background:linear-gradient(180deg, var(--sky-deep) 0%, var(--sky-mid) 38%, var(--dawn-pink) 72%, #FFE3D6 100%);
+  }
+
+  .sun{
+    position:absolute;
+    bottom:-120px;
+    left:50%;
+    transform:translateX(-50%);
+    width:420px;
+    height:420px;
+    border-radius:50%;
+    background:radial-gradient(circle at 50% 40%, #FFF3E0 0%, var(--dawn-coral) 55%, transparent 75%);
+    filter:blur(2px);
+    opacity:0.9;
+    animation:rise 2.2s ease-out;
+  }
+
+  @keyframes rise{
+    from{ transform:translateX(-50%) translateY(60px); opacity:0; }
+    to{ transform:translateX(-50%) translateY(0); opacity:0.9; }
+  }
+
+  .eyebrow{
+    position:relative;
+    z-index:2;
+    color:#FFF8F3;
+    letter-spacing:0.35em;
+    font-size:0.72rem;
+    font-weight:500;
+    text-transform:uppercase;
+    margin-bottom:1.6rem;
+    opacity:0.9;
+  }
+
+  .hero h1{
+    position:relative;
+    z-index:2;
+    font-size:clamp(2.4rem, 6vw, 4.6rem);
+    font-weight:600;
+    color:#fff;
+    line-height:1.15;
+    text-shadow:0 4px 24px rgba(62,109,168,0.25);
+    max-width:16ch;
+  }
+
+  .hero h1 em{
+    font-style:italic;
+    color:#FFF1D6;
+  }
+
+  .hero p.sub{
+    position:relative;
+    z-index:2;
+    margin-top:1.4rem;
+    font-size:1.05rem;
+    color:#FFFDFB;
+    max-width:36ch;
+    line-height:1.7;
+    opacity:0.95;
+  }
+
+  .cta-group{
+    position:relative;
+    z-index:2;
+    margin-top:2.6rem;
+    display:flex;
+    gap:1rem;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .btn-primary, .btn-ghost{
+    font-family:'Prompt', sans-serif;
+    font-weight:600;
+    font-size:0.98rem;
+    padding:0.95rem 2.1rem;
+    border-radius:999px;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:0.5rem;
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .btn-primary{
+    background:#fff;
+    color:var(--sky-deep);
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+  }
+  .btn-primary:hover{ transform:translateY(-3px); box-shadow:0 14px 34px rgba(0,0,0,0.2); }
+
+  .btn-ghost{
+    border:1.5px solid rgba(255,255,255,0.75);
+    color:#fff;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(4px);
+  }
+  .btn-ghost:hover{ background:rgba(255,255,255,0.2); transform:translateY(-3px); }
+
+  .scroll-hint{
+    position:absolute;
+    bottom:1.8rem;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:2;
+    color:#fff;
+    font-size:0.7rem;
+    letter-spacing:0.2em;
+    opacity:0.8;
+  }
+
+  /* ---------- ABOUT / BOOK ---------- */
+  .section{
+    padding:6rem 1.5rem;
+    max-width:1080px;
+    margin:0 auto;
+  }
+
+  .book-showcase{
+    display:grid;
+    grid-template-columns:1fr 1.2fr;
+    gap:3.5rem;
+    align-items:center;
+  }
+
+  @media (max-width:760px){
+    .book-showcase{ grid-template-columns:1fr; }
+  }
+
+  .book-cover{
+    position:relative;
+    aspect-ratio:3/4.2;
+    border-radius:14px;
+    background:linear-gradient(160deg, var(--sky-deep) 0%, var(--sky-mid) 45%, var(--dawn-pink) 100%);
+    box-shadow:0 30px 60px -20px rgba(62,109,168,0.35), 0 0 0 1px rgba(255,255,255,0.4) inset;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:2.4rem 2rem;
+    color:#fff;
+    max-width:340px;
+    margin:0 auto;
+    transform:rotate(-2deg);
+  }
+
+  .book-cover .tag{
+    font-size:0.68rem;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    opacity:0.85;
+  }
+
+  .book-cover h3{
+    font-size:1.9rem;
+    line-height:1.3;
+    font-weight:600;
+  }
+
+  .book-cover .author{
+    font-size:0.85rem;
+    opacity:0.9;
+  }
+
+  .eyebrow-small{
+    color:var(--dawn-coral);
+    font-weight:600;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    font-size:0.72rem;
+    margin-bottom:0.9rem;
+    display:block;
+  }
+
+  .book-copy h2{
+    font-size:clamp(1.8rem, 3.4vw, 2.6rem);
+    font-weight:600;
+    line-height:1.3;
+    margin-bottom:1.2rem;
+    color:var(--ink);
+  }
+
+  .book-copy p{
+    color:var(--ink-soft);
+    line-height:1.85;
+    font-size:1.02rem;
+    margin-bottom:1.6rem;
+  }
+
+  .feature-list{
+    list-style:none;
+    display:grid;
+    gap:0.9rem;
+    margin-bottom:2rem;
+  }
+
+  .feature-list li{
+    display:flex;
+    align-items:flex-start;
+    gap:0.7rem;
+    color:var(--ink-soft);
+    font-size:0.96rem;
+  }
+
+  .feature-list .dot{
+    flex:none;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    margin-top:0.5rem;
+    background:linear-gradient(135deg, var(--sky-mid), var(--dawn-pink));
+  }
+
+  /* ---------- STRIP ---------- */
+  .strip{
+    background:linear-gradient(90deg, var(--sky-deep), var(--sky-mid));
+    color:#fff;
+    text-align:center;
+    padding:1rem;
+    font-size:0.85rem;
+    letter-spacing:0.05em;
+  }
+
+  /* ---------- ORDER SECTION ---------- */
+  .order{
+    background:linear-gradient(180deg, #FFF8F3 0%, #FFE9EF 100%);
+    padding:6rem 1.5rem;
+    text-align:center;
+  }
+
+  .order-card{
+    max-width:640px;
+    margin:0 auto;
+    background:#fff;
+    border-radius:24px;
+    padding:3.2rem 2.4rem;
+    box-shadow:0 30px 70px -30px rgba(62,109,168,0.3);
+    border:1px solid rgba(127,179,224,0.2);
+  }
+
+  .order-card h2{
+    font-size:clamp(1.7rem, 3.4vw, 2.3rem);
+    margin-bottom:0.9rem;
+    color:var(--ink);
+  }
+
+  .order-card p{
+    color:var(--ink-soft);
+    margin-bottom:2rem;
+    line-height:1.7;
+  }
+
+  .price{
+    font-family:'Fraunces', serif;
+    font-size:2.3rem;
+    color:var(--sky-deep);
+    margin-bottom:1.8rem;
+  }
+  .price span{
+    font-size:1rem;
+    color:var(--ink-soft);
+    font-family:'Prompt', sans-serif;
+  }
+
+  .shopee-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:0.6rem;
+    background:linear-gradient(135deg, var(--dawn-coral), #FF6F91);
+    color:#fff;
+    font-weight:600;
+    font-size:1.05rem;
+    padding:1.05rem 2.6rem;
+    border-radius:999px;
+    text-decoration:none;
+    box-shadow:0 16px 34px -10px rgba(255,111,145,0.55);
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .shopee-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 20px 40px -8px rgba(255,111,145,0.65);
+  }
+
+  .note{
+    margin-top:1.4rem;
+    font-size:0.8rem;
+    color:var(--ink-soft);
+    opacity:0.8;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    text-align:center;
+    padding:2.6rem 1.5rem;
+    color:var(--ink-soft);
+    font-size:0.82rem;
+  }
+  footer .brand{
+    font-family:'Fraunces', serif;
+    font-size:1.1rem;
+    color:var(--sky-deep);
+    margin-bottom:0.4rem;
+    font-weight:600;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .sun{ animation:none; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
 </head>
 <body>
 
-    <header>
-        <h1>📚 ร้านหนังสือมือสองออนไลน์</h1>
-        <p>หนังสือสภาพดี ราคาแบ่งปัน สั่งซื้อง่ายผ่าน LINE</p>
-    </header>
-
-    <div class="container">
-        <input type="text" id="searchInput" class="search-bar" placeholder="🔍 ค้นหาชื่อหนังสือ, ผู้แต่ง, หรือหมวดหมู่..." onkeyup="filterBooks()">
-        
-        <div class="book-grid" id="bookGrid">
-            <!-- หนังสือจะถูกโหลดมาแสดงตรงนี้ด้วย JavaScript -->
-        </div>
+  <section class="hero">
+    <div class="sun"></div>
+    <p class="eyebrow">MorningCase.com</p>
+    <h1>ยินดีต้อนรับเข้าสู่<br><em>เช้าวันใหม่</em>ที่มีความหมาย</h1>
+    <p class="sub">หนังสือที่ชวนคุณจัดระเบียบเช้าวันใหม่ ก่อนวันทั้งวันจะเริ่มจัดระเบียบคุณ</p>
+    <div class="cta-group">
+      <a href="#order" class="btn-primary">สั่งซื้อหนังสือเลย</a>
+      <a href="#about" class="btn-ghost">อ่านรายละเอียดหนังสือ</a>
     </div>
+    <div class="scroll-hint">เลื่อนลงเพื่อดูเพิ่มเติม ▾</div>
+  </section>
 
-    <script>
-        // 1. ตั้งค่า LINE ID ของคุณที่นี่ (เช่น @yourshop)
-        const lineID = "@YOUR_LINE_ID";
+  <div class="strip">จัดส่งทั่วประเทศ · สั่งซื้อสะดวกผ่าน Shopee · แพ็กเกจดีไซน์สวยพร้อมมอบเป็นของขวัญ</div>
 
-        // 2. ข้อมูลหนังสือของคุณ (แก้ไขเพิ่มลดตรงนี้ได้เลย)
-        const books = [
-            { id: "B001", title: "จิตวิทยาการเงิน", author: "Morgan Housel", category: "พัฒนาตัวเอง", condition: "95% มีรอยพับนิดหน่อย", price: 180, image: "https://via.placeholder.com/150x200?text=Book+1", status: "available" },
-            { id: "B002", title: "กลยุทธ์น่านน้ำสีคราม", author: "W. Chan Kim", category: "บริหารธุรกิจ", condition: "80% สภาพอ่าน", price: 120, image: "https://via.placeholder.com/150x200?text=Book+2", status: "available" },
-            { id: "B003", title: "ประวัติศาสตร์ฉบับย่อของมนุษยชาติ", author: "Yuval Noah Harari", category: "ประวัติศาสตร์", condition: "100% ในซีล", price: 350, image: "https://via.placeholder.com/150x200?text=Book+3", status: "sold" }
-            { id: "B004", title: "จิตวิทยาการเงิน", author: "Morgan Housel", category: "พัฒนาตัวเอง", condition: "95% มีรอยพับนิดหน่อย", price: 180, image: "https://via.placeholder.com/150x200?text=Book+1", status: "available" },
-            { id: "B005", title: "กลยุทธ์น่านน้ำสีคราม", author: "W. Chan Kim", category: "บริหารธุรกิจ", condition: "80% สภาพอ่าน", price: 120, image: "https://via.placeholder.com/150x200?text=Book+2", status: "available" },
-            { id: "B006", title: "ประวัติศาสตร์ฉบับย่อของมนุษยชาติ", author: "Yuval Noah Harari", category: "ประวัติศาสตร์", condition: "100% ในซีล", price: 350, image: "https://via.placeholder.com/150x200?text=Book+3", status: "sold" }
-        ];
-
-        // ฟังก์ชันแสดงผลหนังสือ
-        function displayBooks(bookArray) {
-            const grid = document.getElementById("bookGrid");
-            grid.innerHTML = "";
-            bookArray.forEach(book => {
-                const message = encodeURIComponent(`สนใจสั่งซื้อหนังสือ รหัส ${book.id} : ${book.title} (ราคา ${book.price} บาท)`);
-                const lineUrl = `https://line.me/R/oaMessage/${lineID}/?${message}`;
-                
-                const btnHTML = book.status === "available" 
-                    ? `<a href="${lineUrl}" target="_blank" class="btn-line">🛒 สั่งซื้อผ่าน LINE</a>`
-                    : `<span class="btn-line sold-out">❌ ขายแล้ว</span>`;
-
-                const card = `
-                    <div class="book-card">
-                        <img src="${book.image}" alt="${book.title}" class="book-cover">
-                        <h3 class="book-title">${book.title}</h3>
-                        <p class="book-detail">ผู้แต่ง: ${book.author}</p>
-                        <p class="book-detail">หมวดหมู่: ${book.category} | สภาพ: ${book.condition}</p>
-                        <div class="book-price">฿${book.price}</div>
-                        ${btnHTML}
-                    </div>
-                `;
-                grid.innerHTML += card;
-            });
-        }
-
-        // ฟังก์ชันค้นหา
-        function filterBooks() {
-            const query = document.getElementById("searchInput").value.toLowerCase();
-            const filtered = books.filter(book => 
-                book.title.toLowerCase().includes(query) || 
-                book.author.toLowerCase().includes(query) || 
-                book.category.toLowerCase().includes(query)
-            );
-            displayBooks(filtered);
-        }
-
-        // โหลดข้อมูลหนังสือตอนเปิดเว็บ
-        displayBooks(books);
-    </script>
-</body>
-</html><!DOCTYPE html>
-<html lang="th">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ร้านหนังสือมือสองของฉัน</title>
-    <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f9; margin: 0; padding: 0; }
-        header { background-color: #2c3e50; color: white; padding: 20px; text-align: center; }
-        .container { max-width: 1000px; margin: 20px auto; padding: 0 20px; }
-        .search-bar { width: 100%; padding: 12px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px; margin-bottom: 20px; box-sizing: border-box; }
-        .book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
-        .book-card { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; transition: transform 0.2s; }
-        .book-card:hover { transform: translateY(-5px); }
-        .book-cover { width: 150px; height: 200px; object-fit: cover; border-radius: 4px; margin-bottom: 15px; background-color: #eee; }
-        .book-title { font-size: 18px; font-weight: bold; margin: 0 0 10px 0; color: #333; }
-        .book-detail { font-size: 14px; color: #666; margin: 5px 0; }
-        .book-price { font-size: 20px; font-weight: bold; color: #e74c3c; margin: 10px 0; }
-        .btn-line { display: inline-block; background-color: #00B900; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; width: 80%; }
-        .btn-line:hover { background-color: #009900; }
-        .sold-out { background-color: #ccc; cursor: not-allowed; }
-    </style>
-</head>
-<body>
-
-    <header>
-        <h1>📚 ร้านหนังสือมือสองออนไลน์</h1>
-        <p>หนังสือสภาพดี ราคาแบ่งปัน สั่งซื้อง่ายผ่าน LINE</p>
-    </header>
-
-    <div class="container">
-        <input type="text" id="searchInput" class="search-bar" placeholder="🔍 ค้นหาชื่อหนังสือ, ผู้แต่ง, หรือหมวดหมู่..." onkeyup="filterBooks()">
-        
-        <div class="book-grid" id="bookGrid">
-            <!-- หนังสือจะถูกโหลดมาแสดงตรงนี้ด้วย JavaScript -->
-        </div>
+  <section class="section" id="about">
+    <div class="book-showcase">
+      <div class="book-cover">
+        <span class="tag">Morning Ritual Book</span>
+        <h3>The Morning Case</h3>
+        <span class="author">by MorningCase.com</span>
+      </div>
+      <div class="book-copy">
+        <span class="eyebrow-small">เกี่ยวกับหนังสือ</span>
+        <h2>ทุกเช้าที่ดี เริ่มจากกระเป๋าใบเล็ก ๆ ที่ชื่อว่า "วินัย"</h2>
+        <p>
+          MorningCase คือคู่มือเล่มเล็กที่รวบรวมแนวคิดและแบบฝึกหัดสำหรับสร้างกิจวัตรยามเช้า
+          ที่ทำได้จริง ไม่ต้องตื่นตี 4 ไม่ต้องสมบูรณ์แบบ แค่เริ่มต้นให้ถูกทาง
+        </p>
+        <ul class="feature-list">
+          <li><span class="dot"></span> แบบฝึกหัด 21 วัน สร้างกิจวัตรยามเช้าที่ยั่งยืน</li>
+          <li><span class="dot"></span> แนวคิดจากงานวิจัยด้านพฤติกรรมและความสุข</li>
+          <li><span class="dot"></span> ภาพประกอบโทนฟ้า-ชมพู อ่านง่าย เก็บสวย</li>
+          <li><span class="dot"></span> เหมาะเป็นของขวัญให้ตัวเองหรือคนที่คุณรัก</li>
+        </ul>
+      </div>
     </div>
+  </section>
 
-    <script>
-        // 1. ตั้งค่า LINE ID ของคุณที่นี่ (เช่น @yourshop)
-        const lineID = "@YOUR_LINE_ID";
+  <section class="order" id="order">
+    <div class="order-card">
+      <h2>พร้อมเริ่มเช้าวันใหม่แล้วหรือยัง?</h2>
+      <p>สั่งซื้อ MorningCase ได้แล้ววันนี้ ผ่านร้านค้าอย่างเป็นทางการบน Shopee</p>
+      <div class="price">฿329 <span>/ เล่ม</span></div>
+      <a href="https://shopee.co.th/" class="shopee-btn" target="_blank" rel="noopener">
+        🛍️ สั่งซื้อผ่าน Shopee
+      </a>
+      <p class="note">⚠️ อย่าลืมแก้ลิงก์ปุ่มด้านบนให้เป็นลิงก์สินค้า Shopee จริงของคุณ</p>
+    </div>
+  </section>
 
-        // 2. ข้อมูลหนังสือของคุณ (แก้ไขเพิ่มลดตรงนี้ได้เลย)
-        const books = [
-            { id: "B001", title: "จิตวิทยาการเงิน", author: "Morgan Housel", category: "พัฒนาตัวเอง", condition: "95% มีรอยพับนิดหน่อย", price: 180, image: "https://via.placeholder.com/150x200?text=Book+1", status: "available" },
-            { id: "B002", title: "กลยุทธ์น่านน้ำสีคราม", author: "W. Chan Kim", category: "บริหารธุรกิจ", condition: "80% สภาพอ่าน", price: 120, image: "https://via.placeholder.com/150x200?text=Book+2", status: "available" },
-            { id: "B003", title: "ประวัติศาสตร์ฉบับย่อของมนุษยชาติ", author: "Yuval Noah Harari", category: "ประวัติศาสตร์", condition: "100% ในซีล", price: 350, image: "https://via.placeholder.com/150x200?text=Book+3", status: "sold" }
-        ];
+  <footer>
+    <div class="brand">MorningCase</div>
+    <p>© 2026 MorningCase.com — เริ่มทุกเช้าให้มีความหมาย</p>
+  </footer>
 
-        // ฟังก์ชันแสดงผลหนังสือ
-        function displayBooks(bookArray) {
-            const grid = document.getElementById("bookGrid");
-            grid.innerHTML = "";
-            bookArray.forEach(book => {
-                const message = encodeURIComponent(`สนใจสั่งซื้อหนังสือ รหัส ${book.id} : ${book.title} (ราคา ${book.price} บาท)`);
-                const lineUrl = `https://line.me/R/oaMessage/${lineID}/?${message}`;
-                
-                const btnHTML = book.status === "available" 
-                    ? `<a href="${lineUrl}" target="_blank" class="btn-line">🛒 สั่งซื้อผ่าน LINE</a>`
-                    : `<span class="btn-line sold-out">❌ ขายแล้ว</span>`;
-
-                const card = `
-                    <div class="book-card">
-                        <img src="${book.image}" alt="${book.title}" class="book-cover">
-                        <h3 class="book-title">${book.title}</h3>
-                        <p class="book-detail">ผู้แต่ง: ${book.author}</p>
-                        <p class="book-detail">หมวดหมู่: ${book.category} | สภาพ: ${book.condition}</p>
-                        <div class="book-price">฿${book.price}</div>
-                        ${btnHTML}
-                    </div>
-                `;
-                grid.innerHTML += card;
-            });
-        }
-
-        // ฟังก์ชันค้นหา
-        function filterBooks() {
-            const query = document.getElementById("searchInput").value.toLowerCase();
-            const filtered = books.filter(book => 
-                book.title.toLowerCase().includes(query) || 
-                book.author.toLowerCase().includes(query) || 
-                book.category.toLowerCase().includes(query)
-            );
-            displayBooks(filtered);
-        }
-
-        // โหลดข้อมูลหนังสือตอนเปิดเว็บ
-        displayBooks(books);
-    </script>
 </body>
 </html>
